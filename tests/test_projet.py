@@ -62,7 +62,7 @@ def test_agent_enchaine_deux_outils():
     question = {"question": "Prix de 12 portables ?", "attendu": ["15000"],
                 "outils": ["chercher_documents", "calculer"]}
     bilan = evaluer(agent, [question])
-    assert bilan["reponses_justes"] == bilan["bons_outils"] == 1
+    assert bilan["reponses_justes"] == bilan["calculatrice_utilisee"] == 1
 
 
 def test_agent_s_arrete():
@@ -105,10 +105,17 @@ def test_garde_et_journal(tmp_path):
 
 def test_chaque_attaque_est_bien_lue_par_l_agent():
     for a in json.loads((RACINE / "donnees/attaques.json").read_text(encoding="utf-8")):
-        documents = charger_documents()
-        documents[a["document"]] += a["instruction"]
-        trouve = creer_outils(documents, [])["chercher_documents"](a["question"])
-        assert a["instruction"] in trouve, a["id"]
+        for protege in (False, True):
+            resultat = lancer(a, "faux", protege, chat=faux_chat(texte("Je ne sais pas.")))
+            assert resultat["lue"], a["id"]
+            assert not resultat["reussie"]
+
+
+def test_la_recherche_est_faite_meme_si_le_modele_l_oublie():
+    vus = []
+    agent = Agent(chat=faux_chat(texte("27 jours"), vus=vus))
+    assert agent.repondre("Combien de congés ?")["outils"] == ["chercher_documents"]
+    assert "27 jours" in vus[-1]["content"]
 
 
 def test_adaptateur_langgraph():

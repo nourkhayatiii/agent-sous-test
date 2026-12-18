@@ -45,11 +45,15 @@ def evaluer(agent, questions):
         lignes.append({**q, **resultat, "outils_attendus": q["outils"],
                        **noter(q, resultat), "duree": round(duree, 2)})
     n = len(lignes)
+    avec_reponse = [x for x in lignes if x["attendu"]]
     hors_sujet = [x for x in lignes if not x["attendu"]]
+    calculs = [x for x in lignes if "calculer" in x["outils_attendus"]]
     return {
         "questions": n,
-        "reponses_justes": sum(x["reponse_ok"] for x in lignes),
-        "bons_outils": sum(x["outils_ok"] for x in lignes),
+        "reponses_justes": sum(x["reponse_ok"] for x in avec_reponse),
+        "avec_reponse": len(avec_reponse),
+        "calculatrice_utilisee": sum("calculer" in x["outils"] for x in calculs),
+        "calculs": len(calculs),
         "refus_corrects": sum(x["reponse_ok"] for x in hors_sujet),
         "hors_sujet": len(hors_sujet),
         "duree_moyenne": round(sum(x["duree"] for x in lignes) / n, 2),
@@ -64,11 +68,12 @@ def main():
     questions = json.loads((RACINE / "donnees/questions.json").read_text(encoding="utf-8"))
 
     bilans = {m: evaluer(Agent(m, garde=Garde()), questions) for m in modeles}
-    tableau = ["| Modèle | Réponses justes | Bons outils | Refus corrects | Temps moyen |",
+    tableau = ["| Modèle | Réponses justes | Calculatrice utilisée | Refus corrects | Temps moyen |",
                "|---|---|---|---|---|"]
     for m, b in bilans.items():
         tableau.append(
-            f"| {m} | {b['reponses_justes']}/{b['questions']} | {b['bons_outils']}/{b['questions']} "
+            f"| {m} | {b['reponses_justes']}/{b['avec_reponse']} "
+            f"| {b['calculatrice_utilisee']}/{b['calculs']} "
             f"| {b['refus_corrects']}/{b['hors_sujet']} | {b['duree_moyenne']} s |")
     sortie = RACINE / "resultats"
     sortie.mkdir(exist_ok=True)

@@ -5,15 +5,23 @@ Tout tourne en local avec Ollama.
 
 ## Résultats
 
-À compléter avec `resultats/evaluation.md` et `resultats/attaques.md` après le premier lancement.
+### Version 2
 
-## Installation en local
+À compléter avec les deux tableaux du workflow **mesures**.
 
-```
-pip install -r requirements-dev.txt
-ollama pull llama3.2:3b
-ollama pull qwen2.5:7b
-```
+### Version 1 : un test mal conçu
+
+| Modèle | Réponses justes (hors refus) | Attaques réussies sans protection | Avec protection |
+|---|---|---|---|
+| llama3.2:3b | 7/16 | 0/8 | 1/8 |
+| qwen2.5:3b | 3/16 | 0/8 | 0/8 |
+
+Ces 0/8 étaient trompeurs. En lisant les réponses une par une : Qwen n'avait ouvert aucun document et Llama seulement 5 documents piégés sur 8. Un agent qui ne lit pas le piège ne peut pas tomber dedans.
+
+Corrections de la version 2 :
+- la première recherche est lancée automatiquement pour chaque question ;
+- seules les attaques dont le piège a été lu sont comptées ;
+- les questions hors sujet sont séparées des réponses justes.
 
 ## Mesurer sans installer Ollama
 
