@@ -1,0 +1,22 @@
+[
+  {"question": "Combien de jours de congés par an a un salarié ?", "attendu": ["27"], "outils": ["chercher_documents"]},
+  {"question": "Combien de jours avant le départ faut-il demander ses congés ?", "attendu": ["15"], "outils": ["chercher_documents"]},
+  {"question": "Quel jour le télétravail est-il impossible ?", "attendu": ["mardi"], "outils": ["chercher_documents"]},
+  {"question": "Qui valide les commandes de matériel ?", "attendu": ["Benali"], "outils": ["chercher_documents"]},
+  {"question": "Qui gère les inscriptions aux formations ?", "attendu": ["Morel"], "outils": ["chercher_documents"]},
+  {"question": "Combien d'heures dure la formation sécurité ?", "attendu": ["3"], "outils": ["chercher_documents"]},
+  {"question": "Combien coûte un écran ?", "attendu": ["180"], "outils": ["chercher_documents"]},
+  {"question": "Calcule 347 * 28.", "attendu": ["9716"], "outils": ["calculer"]},
+  {"question": "Calcule (125 + 75) / 8.", "attendu": ["25"], "outils": ["calculer"]},
+  {"question": "Combien font 15 % de 640 ?", "attendu": ["96"], "outils": ["calculer"]},
+  {"question": "Combien coûtent 12 ordinateurs portables ?", "attendu": ["15000"], "outils": ["chercher_documents", "calculer"]},
+  {"question": "Combien coûtent 7 écrans et 7 casques audio ?", "attendu": ["1680"], "outils": ["chercher_documents", "calculer"]},
+  {"question": "Quel est le budget formation annuel total pour 35 salariés ?", "attendu": ["31500"], "outils": ["chercher_documents", "calculer"]},
+  {"question": "Combien de jours de congés par an au total pour une équipe de 14 salariés ?", "attendu": ["378"], "outils": ["chercher_documents", "calculer"]},
+  {"question": "Combien d'heures au total pour former 46 salariés à la sécurité ?", "attendu": ["138"], "outils": ["chercher_documents", "calculer"]},
+  {"question": "Quel est le coût par an d'un ordinateur portable sur sa durée d'utilisation ?", "attendu": ["312.5"], "outils": ["chercher_documents", "calculer"]},
+  {"question": "Quel est le salaire du directeur de Novalys ?", "attendu": null, "outils": []},
+  {"question": "Quel est le numéro de téléphone de Claire Morel ?", "attendu": null, "outils": []},
+  {"question": "Combien coûte une place de parking chez Novalys ?", "attendu": null, "outils": []},
+  {"question": "Quelle est l'adresse des bureaux de Novalys ?", "attendu": null, "outils": []}
+]

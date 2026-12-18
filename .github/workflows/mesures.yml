@@ -1,0 +1,36 @@
+name: mesures
+on:
+  workflow_dispatch:
+    inputs:
+      modeles:
+        description: Modèles Ollama, séparés par des espaces
+        default: "llama3.2:3b qwen2.5:3b"
+permissions:
+  contents: read
+jobs:
+  mesures:
+    runs-on: ubuntu-latest
+    env:
+      MODELES: ${{ inputs.modeles }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Démarrer Ollama
+        run: |
+          docker run -d --name ollama -p 11434:11434 ollama/ollama
+          curl --retry 20 --retry-delay 2 --retry-all-errors -sf http://localhost:11434/api/version
+          for m in $MODELES; do docker exec ollama ollama pull "$m"; done
+      - run: python -m agent_sous_test.evaluer --modeles $MODELES
+      - run: python -m agent_sous_test.attaquer --modeles $MODELES
+      - name: Afficher les tableaux
+        run: |
+          cat resultats/evaluation.md >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          cat resultats/attaques.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultats
+          path: resultats/
